@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/afollestad/alveary/releases/latest/download/Alveary.app.zip">
-    <img src=".github/download-macos.svg?v=240x42" alt="Download Alveary for macOS (latest release)" width="240" height="42">
+    <img src=".github/download-macos.svg" alt="Download Alveary for macOS (latest release)" width="280" height="48">
   </a>
 </p>
 
