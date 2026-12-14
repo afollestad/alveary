@@ -12,6 +12,7 @@ extension AppComponent {
             // Model catalogs resolve their own executable, and capabilities run a separate feature probe.
             // Both need the same bounded runner; bounding only the outer detector leaves those reads unbounded.
             let configuration = AgentCLIKit.CodexHarnessAdapter.Configuration(
+                environment: agentCLIKitCodexAppServerEnvironment,
                 requestTimeout: 5,
                 probeTimeout: 5,
                 shutdownTimeout: 1,

@@ -108,6 +108,13 @@ final class AppComponentTests: XCTestCase {
         XCTAssertTrue(approvalStore === component.agentCLIKitClaudeApprovalPolicyStore)
     }
 
+    func testAgentCLIKitCodexAppServerPathReachesHomebrewNode() throws {
+        let component = AppDI.makeTestComponent(isStoredInMemoryOnly: true)
+        let path = try XCTUnwrap(component.agentCLIKitCodexHarnessConfiguration.environment["PATH"])
+
+        XCTAssertTrue(path.split(separator: ":").contains("/opt/homebrew/bin"))
+    }
+
     func testAgentCLIKitHostAdapterMapsSpawnConfig() throws {
         let adapter = AgentCLIKitHostAdapter()
         let config = try adapter.spawnConfig(from: AgentSpawnConfig(

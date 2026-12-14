@@ -161,8 +161,15 @@ extension AppComponent {
 
     var agentCLIKitCodexHarnessConfiguration: AgentCLIKit.CodexHarnessAdapter.Configuration {
         AgentCLIKit.CodexHarnessAdapter.Configuration(
+            environment: agentCLIKitCodexAppServerEnvironment,
             sessionApprovalPolicyStore: agentCLIKitClaudeApprovalPolicyStore
         )
+    }
+
+    /// Every Codex App Server configuration must carry this: Homebrew and npm install `codex` as a `#!/usr/bin/env node`
+    /// script, which a Finder-launched app's bare `PATH` cannot start, and App Server never sees a spawn's environment.
+    var agentCLIKitCodexAppServerEnvironment: [String: String] {
+        ["PATH": ExecutableSearchPath.augmentedPath(ProcessInfo.processInfo.environment["PATH"])]
     }
 
     var agentCLIKitHarnessAdapterSet: AgentCLIKit.AgentHarnessAdapterSet {
