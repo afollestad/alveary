@@ -123,15 +123,17 @@ button:focus-visible {
     height: 2.5rem;
     display: flex;
     align-items: center;
+    --bar-inset: min(1.5rem, 5vw);
 }
 
 .top-brand {
-    left: 1.5rem;
+    left: var(--bar-inset);
 }
 
 .top-actions {
-    right: 1.5rem;
+    right: var(--bar-inset);
     gap: .5rem;
+    z-index: 2;
 }
 
 .top-brand .brand-logo {
@@ -177,6 +179,103 @@ button:focus-visible {
 .theme-toggle .icon-sun,
 .theme-toggle .icon-moon {
     display: none;
+}
+
+/* Support options -------------------------------------------------------- */
+
+/* The browser's tap highlight can paint a square over rounded controls. */
+.support-toggle,
+.support-options a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.support-toggle:active,
+.support-toggle.is-pressed {
+    background-color: var(--glass-border);
+    background-color: color-mix(in srgb, var(--accent) 20%, transparent);
+    opacity: 1;
+}
+
+.support-options {
+    --hover-fill: rgba(128, 128, 128, .22);
+    --pressed-fill: rgba(128, 128, 128, .35);
+    display: none;
+    position: absolute;
+    inset: calc(100% + .5rem) 0 auto auto;
+    width: min(13rem, 100vw - 2 * var(--bar-inset));
+    max-height: calc(100vh - 5rem);
+    max-height: calc(100svh - 5rem);
+    overflow: auto;
+    margin: 0;
+    padding: .375rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 1rem;
+    background: var(--bg);
+    color: var(--fg);
+    box-shadow: 0 .5rem 1.5rem var(--icon-shadow);
+    text-align: left;
+}
+
+@supports (color: color-mix(in srgb, black, white)) {
+    .support-options {
+        --hover-fill: color-mix(in srgb, var(--accent) 16%, var(--bg));
+        --pressed-fill: color-mix(in srgb, var(--accent) 29%, var(--bg));
+    }
+}
+
+/* In the top layer the containing block is the page, not .top-actions. */
+.support-options:popover-open {
+    display: block;
+    inset: 4rem var(--bar-inset) auto auto;
+}
+
+.support-options.is-open {
+    display: block;
+}
+
+.support-options a {
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    min-height: 2.75rem;
+    padding: .5rem .75rem;
+    border-radius: .625rem;
+    background-color: var(--glass-border);
+    background-color: color-mix(in srgb, var(--fg) 6%, var(--bg));
+    color: inherit;
+    font-size: .9375rem;
+    font-weight: 500;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+    transition: background-color .15s ease;
+}
+
+.support-options a + a {
+    margin-top: .25rem;
+}
+
+.support-options svg {
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .support-options a:hover {
+        background-color: var(--hover-fill);
+    }
+}
+
+.support-options a:focus-visible {
+    background-color: var(--hover-fill);
+    outline-offset: -2px;
+}
+
+.support-options a:active,
+.support-options a.is-pressed {
+    background-color: var(--pressed-fill);
+    transition: none;
 }
 
 /* App icon and title ----------------------------------------------------- */
