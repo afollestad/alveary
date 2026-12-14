@@ -4,6 +4,9 @@
 
     var button = document.querySelector('.support-toggle');
 
+    // On iOS, opening a top-layer popover hides page content behind Safari's bottom toolbar.
+    var useNative = panel.showPopover && !CSS.supports('-webkit-touch-callout', 'none');
+
     function setOpen(open) {
         panel.classList.toggle('is-open', open);
         button.setAttribute('aria-expanded', String(open));
@@ -26,13 +29,15 @@
 
     panel.addEventListener('click', function (event) {
         if (!event.target.closest('a')) return;
-        if (panel.hidePopover) panel.hidePopover();
+        if (useNative) panel.hidePopover();
         else setOpen(false);
         button.focus();
     });
 
-    if (panel.showPopover) return;
+    if (useNative) return;
 
+    button.removeAttribute('popovertarget');
+    panel.removeAttribute('popover');
     button.setAttribute('aria-controls', panel.id);
     setOpen(false);
     button.addEventListener('click', function () {
